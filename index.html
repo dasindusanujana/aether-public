@@ -4,24 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#03091d">
-<meta name="description" content="Meet MCT AETHER, your intelligent AI assistant by MCT Corporation.">
-<title>MCT AETHER | Your Intelligent AI Assistant</title>
+<meta name="theme-color" content="#030817">
+<meta name="description" content="MCT AETHER - Experience a smarter world with your intelligent AI assistant.">
+<title>MCT AETHER — The Future of Intelligence</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-:root {
+:root{
+  --bg:#030817;
+  --panel:#091832;
   --blue:#087bff;
-  --cyan:#05d5ff;
-  --purple:#795bff;
-  --bg:#03091d;
-  --white:#f5f8ff;
-  --muted:#a6b8d9;
+  --cyan:#06d9ff;
+  --purple:#895bff;
+  --white:#f4f8ff;
+  --muted:#9baecc;
 }
-
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{
@@ -31,625 +30,635 @@ body{
   overflow-x:hidden;
 }
 a{text-decoration:none;color:inherit}
-button{font:inherit}
-
-/* BACKGROUND */
+button,input{font:inherit}
+button{cursor:pointer}
 
 .background{
   position:fixed;
   inset:0;
-  z-index:-3;
+  z-index:-5;
   background:
-    radial-gradient(ellipse at 75% 35%,#063c9c55,transparent 48%),
-    radial-gradient(ellipse at 10% 90%,#0737a955,transparent 45%),
-    #03091d;
+    radial-gradient(ellipse at 80% 25%,#063a9850,transparent 48%),
+    radial-gradient(ellipse at 10% 85%,#073b8840,transparent 50%),
+    #030817;
 }
 #particles{
   position:fixed;
   inset:0;
   width:100%;
   height:100%;
-  z-index:-2;
   pointer-events:none;
+  z-index:-3;
 }
-.cursor-glow{
+.mouse-glow{
   position:fixed;
-  width:350px;
-  height:350px;
+  width:350px;height:350px;
+  background:#087bff15;
+  filter:blur(75px);
   border-radius:50%;
-  background:#087bff13;
-  filter:blur(65px);
   pointer-events:none;
   transform:translate(-50%,-50%);
-  z-index:-1;
+  z-index:-2;
 }
+.container{width:min(1180px,90%);margin:auto}
 
-/* NAVBAR */
+/* NAVIGATION */
 
 header{
-  height:88px;
-  padding:0 6%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
+  height:82px;
   position:sticky;
   top:0;
   z-index:100;
-  background:#03091ddc;
-  backdrop-filter:blur(20px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 5%;
+  background:#030817d9;
   border-bottom:1px solid #ffffff12;
+  backdrop-filter:blur(22px);
 }
 .brand{
   display:flex;
   align-items:center;
   gap:12px;
 }
-.logo{
-  font-size:57px;
-  line-height:1;
+.brand img{
+  width:43px;
+  height:43px;
+  object-fit:contain;
+  filter:drop-shadow(0 0 13px #087bff88);
+}
+.brand-name{
+  font-size:18px;
   font-weight:900;
-  background:linear-gradient(140deg,#02e4ff,#087aff,#8860ff);
-  background-clip:text;
-  -webkit-background-clip:text;
-  color:transparent;
-  filter:drop-shadow(0 0 12px #008aff77);
+  letter-spacing:2px;
 }
-.brand-text{
-  font-weight:900;
-  font-size:19px;
-  line-height:1.2;
-  letter-spacing:3px;
-}
-.brand-text span{color:#1b9dff}
-
-nav{
-  display:flex;
-  align-items:center;
-  gap:30px;
-}
+.brand-name span{color:#14baff}
+nav{display:flex;align-items:center;gap:27px}
 nav a{
-  font-size:13px;
+  font-size:12px;
   font-weight:600;
-  color:#c8d7ef;
+  color:#b7c8e5;
   transition:.3s;
 }
 nav a:hover{color:var(--cyan)}
-nav .home-link{
-  padding:13px 25px;
-  border-radius:30px;
-  background:linear-gradient(100deg,#087bff,#174de9);
+nav .selected{
+  padding:12px 22px;
   color:white;
+  background:linear-gradient(100deg,#087bff,#1748e8);
+  border-radius:30px;
   box-shadow:0 0 25px #087bff55;
 }
-.company-btn{
-  border:1px solid #1762b9;
+.nav-company{
+  border:1px solid #1c69b9;
   border-radius:30px;
-  padding:12px 19px;
-  background:#071b40;
+  padding:12px 18px;
   font-size:12px;
   transition:.3s;
 }
-.company-btn:hover{
+.nav-company:hover{
   border-color:var(--cyan);
-  box-shadow:0 0 22px #087bff55;
-  transform:translateY(-2px);
+  box-shadow:0 0 20px #087bff55;
 }
-.company-btn span{color:var(--cyan);margin-right:7px}
+.nav-company span{color:var(--cyan);margin-right:7px}
 .menu-btn{
   display:none;
+  color:white;
   background:none;
   border:0;
-  color:white;
-  font-size:27px;
-  cursor:pointer;
+  font-size:26px;
 }
 
 /* HERO */
 
 .hero{
   min-height:680px;
-  padding:85px 7% 50px;
   display:grid;
-  grid-template-columns:1.05fr .95fr;
+  grid-template-columns:1fr 1fr;
   align-items:center;
-  gap:20px;
+  gap:30px;
+  padding:75px 0 55px;
   position:relative;
-  overflow:hidden;
 }
-.hero::before{
-  content:"";
-  position:absolute;
-  width:650px;
-  height:650px;
-  right:0;
-  top:0;
-  background:radial-gradient(circle,#006eff22,transparent 70%);
-}
-.hero-content{position:relative;z-index:2}
+.hero-content{z-index:2}
 .eyebrow{
   display:inline-flex;
   align-items:center;
   gap:10px;
-  padding:11px 20px;
-  border:1px solid #087bff77;
-  border-radius:40px;
-  background:#06245a88;
-  color:#76dfff;
-  font-size:13px;
-  font-weight:700;
+  padding:11px 17px;
+  border:1px solid #087bff88;
+  border-radius:30px;
+  background:#08275a88;
+  color:#7cddff;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
   margin-bottom:27px;
-  animation:fadeUp .8s both;
 }
 .live-dot{
-  width:8px;
-  height:8px;
-  background:#0cdbff;
+  width:8px;height:8px;
+  background:#08dfff;
   border-radius:50%;
-  box-shadow:0 0 12px #0cdbff;
+  box-shadow:0 0 14px #08dfff;
   animation:pulse 1.5s infinite;
 }
 h1{
-  font-size:clamp(48px,5.5vw,78px);
-  line-height:1.08;
-  letter-spacing:-4px;
+  font-size:clamp(48px,5.5vw,76px);
   font-weight:900;
-  animation:fadeUp .9s .1s both;
+  letter-spacing:-4px;
+  line-height:1.08;
 }
-.gradient-text{
-  background:linear-gradient(90deg,#05d8ff,#1681ff,#a05bff,#05d8ff);
+.gradient{
+  background:linear-gradient(90deg,#00dfff,#087bff,#a36aff,#00dfff);
   background-size:250% auto;
   color:transparent;
   background-clip:text;
   -webkit-background-clip:text;
-  animation:gradientMove 6s linear infinite;
+  animation:gradient 6s linear infinite;
 }
 .hero-description{
-  font-size:17px;
-  line-height:1.85;
   color:var(--muted);
-  margin-top:24px;
-  max-width:490px;
-  animation:fadeUp 1s .2s both;
+  font-size:15px;
+  line-height:1.9;
+  max-width:480px;
+  margin-top:23px;
 }
-.hero-actions{
+.actions{
   display:flex;
-  gap:15px;
   flex-wrap:wrap;
-  margin-top:35px;
-  animation:fadeUp 1s .3s both;
+  gap:15px;
+  margin-top:32px;
 }
 .btn{
-  min-height:53px;
-  padding:0 27px;
+  min-height:52px;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:11px;
-  border-radius:40px;
-  font-size:13px;
+  gap:12px;
+  padding:0 25px;
+  border-radius:35px;
+  font-size:12px;
   font-weight:800;
-  transition:.35s;
+  transition:.3s;
   position:relative;
   overflow:hidden;
 }
-.primary{
-  background:linear-gradient(110deg,#13bdf7,#0754ff);
-  box-shadow:0 8px 35px #006cff55;
+.btn-primary{
+  background:linear-gradient(110deg,#10bafa,#0753ff);
+  box-shadow:0 8px 30px #087bff55;
 }
-.secondary{
-  border:1px solid #8abaff;
+.btn-outline{
+  border:1px solid #72aaff;
   background:#ffffff08;
 }
 .btn:hover{
-  transform:translateY(-5px) scale(1.025);
-  box-shadow:0 10px 35px #087bff88;
+  transform:translateY(-4px);
+  box-shadow:0 10px 35px #087bff77;
 }
 .btn::after{
   content:"";
   position:absolute;
-  top:0;
-  left:-120%;
-  width:70%;
-  height:100%;
-  transform:skewX(-25deg);
-  background:linear-gradient(90deg,transparent,#ffffff55,transparent);
-  transition:.7s;
+  width:35%;
+  height:200%;
+  top:-50%;
+  left:-80%;
+  transform:rotate(25deg);
+  background:#ffffff35;
+  transition:.6s;
 }
-.btn:hover::after{left:150%}
+.btn:hover::after{left:140%}
 
-/* ROBOT */
+/* AI HOLOGRAM */
 
-.robot-scene{
-  min-height:450px;
+.ai-stage{
+  min-height:510px;
   display:flex;
-  align-items:center;
   justify-content:center;
+  align-items:center;
   position:relative;
   perspective:1000px;
 }
-.robot-orbit{
+.halo{
   position:absolute;
-  width:390px;
-  height:390px;
-  border:1px solid #078aff55;
+  width:380px;height:380px;
+  border:1px solid #078bff55;
   border-radius:50%;
-  animation:orbit 18s linear infinite;
+  animation:spin 18s linear infinite;
+  box-shadow:0 0 80px #087bff16;
 }
-.robot-orbit::before{
+.halo::before,.halo::after{
   content:"";
   position:absolute;
-  width:12px;
-  height:12px;
-  background:#00dfff;
+  width:10px;height:10px;
   border-radius:50%;
-  top:48px;
-  left:45px;
-  box-shadow:0 0 25px #00dfff;
+  background:#00dfff;
+  box-shadow:0 0 20px #00dfff;
 }
-.robot-orbit.two{
-  width:320px;
-  height:320px;
-  border-color:#5e7bff44;
-  animation:orbit 13s linear infinite reverse;
-}
-.robot-orbit.two::before{
-  background:#9562ff;
-  box-shadow:0 0 25px #9562ff;
-  top:35px;
-  left:250px;
-}
-.robot{
-  width:230px;
-  height:290px;
-  position:relative;
-  animation:float 4s ease-in-out infinite;
-  filter:drop-shadow(0 0 40px #087bff66);
-  transform-style:preserve-3d;
-}
-.robot-head{
-  width:215px;
-  height:175px;
+.halo::before{top:45px;left:60px}
+.halo::after{bottom:50px;right:40px;background:#a16aff}
+
+.halo-inner{
   position:absolute;
-  left:7px;
-  top:0;
-  border-radius:85px 85px 65px 65px;
-  background:linear-gradient(140deg,#f1fbff,#91baff 55%,#2552b8);
-  box-shadow:inset -12px -15px 25px #1746a5;
+  width:300px;height:300px;
+  border:1px dashed #538cff66;
+  border-radius:50%;
+  animation:spin 12s linear infinite reverse;
+}
+.core{
+  width:225px;height:225px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 35% 30%,#4ce8ff,#0965ed 35%,#071a54 72%,#030817);
+  box-shadow:
+    0 0 30px #007bff,
+    0 0 90px #007bff77,
+    inset 0 0 40px #63dfff66;
+  animation:float 4s ease-in-out infinite;
   z-index:2;
 }
-.robot-face{
+.core::before{
+  content:"";
   position:absolute;
-  inset:20px 15px;
-  border-radius:70px;
-  background:linear-gradient(145deg,#01081d,#071d49);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:37px;
-  box-shadow:inset 0 0 20px #008aff55;
-}
-.eye{
-  width:27px;
-  height:18px;
-  border-top:9px solid #00dfff;
+  inset:-15px;
   border-radius:50%;
-  filter:drop-shadow(0 0 8px #00dfff);
-  animation:eyeBlink 4s infinite;
+  border:2px solid #18caff88;
+  animation:corePulse 2.5s infinite;
 }
-.robot-ear{
+.core img{
+  width:115px;height:115px;
+  object-fit:contain;
+  filter:brightness(0) invert(1) drop-shadow(0 0 15px #00cfff);
+}
+.core-label{
   position:absolute;
-  width:24px;
-  height:75px;
-  top:60px;
-  right:-13px;
-  border-radius:15px;
-  background:linear-gradient(90deg,#8acbff,#0756db);
-  box-shadow:0 0 20px #087bff;
+  bottom:-49px;
+  text-align:center;
+  white-space:nowrap;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:4px;
+  color:#9cdfff;
 }
-.robot-ear.left{left:-13px;right:auto}
-.robot-body{
-  width:145px;
-  height:125px;
+.float-card{
   position:absolute;
-  top:165px;
-  left:42px;
-  border-radius:35px 35px 25px 25px;
-  background:linear-gradient(145deg,#d9f1ff,#6697e9 60%,#1945a6);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  box-shadow:inset -12px -12px 20px #17439d;
+  padding:13px 16px;
+  border:1px solid #287bdc88;
+  background:#071b3bd9;
+  backdrop-filter:blur(15px);
+  border-radius:13px;
+  font-size:11px;
+  color:#d9eaff;
+  box-shadow:0 10px 30px #0005;
+  z-index:4;
+  animation:float 4s ease-in-out infinite;
 }
-.robot-symbol{
-  font-size:68px;
+.float-card b{color:#12d6ff}
+.card-one{top:65px;left:0}
+.card-two{bottom:95px;right:-8px;animation-delay:1s}
+.card-three{top:90px;right:0;animation-delay:2s}
+.card-four{bottom:65px;left:5px;animation-delay:.5s}
+
+/* SECTION COMMON */
+
+section[id]{scroll-margin-top:95px}
+.section-heading{text-align:center;margin-bottom:48px}
+.label{
+  color:#13caff;
+  font-size:10px;
+  letter-spacing:4px;
   font-weight:900;
-  color:#00dfff;
-  text-shadow:0 0 25px #00aaff;
 }
-.robot-arm{
-  position:absolute;
-  top:195px;
-  left:5px;
-  width:45px;
-  height:95px;
-  background:linear-gradient(90deg,#d8efff,#5189ed);
-  border-radius:30px;
-  transform:rotate(25deg);
+.section-heading h2{
+  font-size:clamp(30px,4vw,45px);
+  letter-spacing:-1.5px;
+  margin-top:17px;
 }
-.robot-arm.right{
-  left:auto;
-  right:0;
-  transform:rotate(-20deg);
-}
-.robot-platform{
-  position:absolute;
-  bottom:12px;
-  width:320px;
-  height:50px;
-  border-radius:50%;
-  background:#087bff;
-  filter:blur(45px);
-  opacity:.65;
-}
-.floating-a{
-  position:absolute;
-  right:6%;
-  top:9%;
-  font-size:95px;
-  font-weight:900;
-  color:#13cfff;
-  text-shadow:0 0 35px #007bff;
-  animation:float 5s ease-in-out infinite reverse;
+.section-heading p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+  max-width:620px;
+  margin:14px auto 0;
 }
 
-/* STATS */
+/* BENEFITS */
 
-.stats{
+.benefits{
   display:flex;
   justify-content:center;
   flex-wrap:wrap;
-  gap:60px;
-  padding:20px 6% 65px;
+  gap:65px;
+  padding:30px 0 85px;
   text-align:center;
 }
-.stat h2{
-  font-size:30px;
-  color:#17baff;
+.benefit strong{
+  display:block;
+  color:#17caff;
+  font-size:27px;
 }
-.stat p{
-  color:#9db4d8;
-  font-size:12px;
+.benefit span{
+  color:#91a9ce;
+  font-size:11px;
+  display:block;
   margin-top:8px;
 }
 
 /* FEATURES */
 
-.features-section{
-  padding:90px 7%;
-  position:relative;
-}
-.section-heading{text-align:center;margin-bottom:48px}
-.section-label{
-  color:#10caff;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:4px;
-}
-.section-heading h2{
-  font-size:clamp(30px,4vw,45px);
-  margin-top:17px;
-  letter-spacing:-1.5px;
-}
-.section-heading p{
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.8;
-  max-width:600px;
-  margin:15px auto 0;
-}
+.features{padding:80px 0}
 .feature-grid{
   display:grid;
   grid-template-columns:repeat(4,1fr);
-  gap:20px;
+  gap:17px;
 }
 .feature-card{
+  min-height:215px;
+  padding:28px 23px;
+  border:1px solid #1765ad66;
+  border-radius:20px;
+  background:linear-gradient(145deg,#0d2d5dbb,#06142ddd);
+  transition:.35s;
   position:relative;
   overflow:hidden;
-  padding:30px 24px;
-  min-height:215px;
-  border-radius:22px;
-  border:1px solid #1763b866;
-  background:linear-gradient(145deg,#0d2b5bba,#06142fdd);
-  transition:.35s;
-  transform-style:preserve-3d;
-}
-.feature-card::before{
-  content:"";
-  position:absolute;
-  top:-100%;
-  left:-50%;
-  width:200%;
-  height:150%;
-  background:linear-gradient(120deg,transparent,#ffffff0c,transparent);
-  transform:rotate(20deg);
-  transition:.6s;
 }
 .feature-card:hover{
-  border-color:#08d5ff;
-  box-shadow:0 15px 45px #006cff22;
   transform:translateY(-8px);
+  border-color:#12d6ff;
+  box-shadow:0 15px 40px #087bff22;
 }
-.feature-card:hover::before{top:100%}
 .feature-icon{
-  width:53px;
-  height:53px;
+  width:49px;height:49px;
+  border-radius:15px;
   display:grid;
   place-items:center;
-  border-radius:15px;
-  background:#087bff22;
-  color:#16caff;
-  font-size:26px;
-  margin-bottom:22px;
-  box-shadow:inset 0 0 20px #087bff22;
+  background:#087bff24;
+  color:#10caff;
+  font-size:25px;
+  margin-bottom:23px;
 }
-.feature-card h3{font-size:16px;margin-bottom:12px}
+.feature-card h3{font-size:14px;margin-bottom:12px}
 .feature-card p{
+  color:#9fb4d6;
+  font-size:11px;
+  line-height:1.9;
+}
+
+/* AI PREVIEW */
+
+.preview-section{padding:100px 0}
+.preview{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+  align-items:center;
+}
+.preview-copy h2{
+  font-size:clamp(32px,4vw,47px);
+  line-height:1.2;
+  margin:20px 0;
+}
+.preview-copy p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+  max-width:460px;
+}
+.preview-points{
+  margin-top:25px;
+  display:grid;
+  gap:16px;
+}
+.preview-points div{
+  color:#c7dcf8;
   font-size:12px;
-  color:#a6bbdc;
+}
+.preview-points span{color:#12d6ff;margin-right:10px}
+
+.chat-window{
+  border:1px solid #1b70c788;
+  border-radius:22px;
+  overflow:hidden;
+  background:#07152c;
+  box-shadow:0 25px 80px #0055cc22;
+  position:relative;
+}
+.chat-top{
+  padding:18px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:#0b2042;
+  border-bottom:1px solid #ffffff12;
+}
+.chat-logo{
+  width:38px;height:38px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#0acbff,#1555fa);
+  border-radius:12px;
+}
+.chat-logo img{width:24px;height:24px;filter:brightness(0) invert(1)}
+.chat-title{font-size:12px;font-weight:800}
+.chat-status{font-size:10px;color:#0bdbbd;margin-top:5px}
+.chat-body{
+  padding:23px;
+  min-height:240px;
+}
+.message{
+  max-width:90%;
+  padding:14px;
+  border-radius:13px;
+  margin-bottom:15px;
+  font-size:11px;
   line-height:1.8;
+}
+.message.ai{
+  background:#102b53;
+  border:1px solid #1d5ca1;
+  color:#d7eaff;
+}
+.message.user{
+  margin-left:auto;
+  background:#0758c9;
+  color:white;
+}
+.chat-input{
+  display:flex;
+  gap:10px;
+  padding:15px;
+  border-top:1px solid #ffffff12;
+}
+.chat-input input{
+  flex:1;
+  min-width:0;
+  padding:13px;
+  border-radius:10px;
+  border:1px solid #234d7e;
+  background:#07132a;
+  color:white;
+  outline:none;
+  font-size:11px;
+}
+.chat-input input:focus{border-color:#0acaff}
+.chat-input button{
+  border:0;
+  padding:0 18px;
+  border-radius:10px;
+  background:#087bff;
+  color:white;
+  font-weight:800;
+}
+.chat-note{
+  text-align:center;
+  padding:0 10px 13px;
+  color:#728bac;
+  font-size:9px;
 }
 
 /* ABOUT */
 
-.about-section{
-  padding:100px 7%;
-  text-align:center;
-}
+.about{padding:90px 0}
 .about-box{
-  max-width:900px;
-  margin:auto;
-  padding:60px 35px;
-  border:1px solid #1762b966;
-  border-radius:30px;
-  background:radial-gradient(ellipse at top,#1049a344,transparent 70%),#071832aa;
-  position:relative;
-  overflow:hidden;
+  text-align:center;
+  padding:65px 30px;
+  border:1px solid #1764b477;
+  border-radius:28px;
+  background:radial-gradient(ellipse at top,#1049a344,transparent 70%),#071832;
 }
-.about-box h2{
-  font-size:clamp(32px,4vw,48px);
-  margin:20px 0;
+.about-box img{
+  width:65px;height:65px;
+  object-fit:contain;
+  margin-bottom:20px;
+  filter:drop-shadow(0 0 15px #078bff);
 }
+.about-box h2{font-size:clamp(30px,4vw,45px);margin-bottom:20px}
 .about-box p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
   max-width:650px;
   margin:auto;
-  color:var(--muted);
-  line-height:1.9;
-  font-size:14px;
 }
-.about-box .btn{margin-top:30px}
+.about-box .btn{margin-top:28px}
 
 /* CTA */
 
-.cta-section{padding:40px 7% 100px}
+.cta{padding:20px 0 100px}
 .cta-box{
   text-align:center;
-  padding:65px 25px;
-  border-radius:30px;
-  background:linear-gradient(110deg,#0645a8,#09215c,#24206f);
-  border:1px solid #168cff77;
-  box-shadow:0 15px 65px #006cff22;
+  padding:65px 20px;
+  border-radius:28px;
+  border:1px solid #1775dd88;
+  background:linear-gradient(120deg,#063c96,#0c205d,#27185e);
+  box-shadow:0 20px 70px #0754cf22;
 }
-.cta-box h2{font-size:clamp(29px,4vw,43px)}
-.cta-box p{
-  color:#c4d9ff;
-  margin:16px auto 25px;
-  font-size:14px;
-}
+.cta-box h2{font-size:clamp(29px,4vw,44px)}
+.cta-box p{color:#c4d8f8;font-size:13px;margin:16px 0 26px}
 
 /* FOOTER */
 
 footer{
+  padding:35px 5%;
   border-top:1px solid #ffffff15;
-  padding:35px 7%;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:20px;
   flex-wrap:wrap;
+  gap:20px;
 }
-.footer-brand{font-weight:900;letter-spacing:2px}
-.footer-brand span{color:#13baff}
-footer p{font-size:12px;color:#8da7ce}
-.footer-links{display:flex;gap:20px;font-size:12px;color:#b5c9e9}
-.footer-links a:hover{color:#0acaff}
+.footer-brand{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:14px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+.footer-brand img{width:31px;height:31px}
+.footer-brand span{color:#15baff}
+footer p{color:#839bbd;font-size:10px}
+.footer-links{display:flex;gap:20px;font-size:11px;color:#a9bedc}
+.footer-links a:hover{color:#0bd9ff}
 
 /* REVEAL */
 
 .reveal{
   opacity:0;
-  transform:translateY(35px);
-  transition:opacity .8s ease,transform .8s ease;
+  transform:translateY(30px);
+  transition:opacity .8s,transform .8s;
 }
-.reveal.visible{
-  opacity:1;
-  transform:translateY(0);
-}
+.reveal.visible{opacity:1;transform:translateY(0)}
 
 /* ANIMATIONS */
 
-@keyframes fadeUp{
-  from{opacity:0;transform:translateY(25px)}
-  to{opacity:1;transform:translateY(0)}
-}
-@keyframes float{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-17px)}
-}
-@keyframes orbit{to{transform:rotate(360deg)}}
-@keyframes pulse{
-  50%{opacity:.4;transform:scale(.75)}
-}
-@keyframes gradientMove{
-  to{background-position:250% center}
-}
-@keyframes eyeBlink{
-  0%,45%,50%,100%{transform:scaleY(1)}
-  47%{transform:scaleY(.1)}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-13px)}}
+@keyframes gradient{to{background-position:250% center}}
+@keyframes corePulse{
+  0%,100%{transform:scale(1);opacity:.8}
+  50%{transform:scale(1.16);opacity:.1}
 }
 
-/* MOBILE */
+/* RESPONSIVE */
 
 @media(max-width:1050px){
-  nav{gap:16px}
-  .company-btn{display:none}
+  nav{gap:15px}
+  .nav-company{display:none}
   .feature-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:720px){
-  header{height:76px;padding:0 5%}
-  .logo{font-size:45px}
-  .brand-text{font-size:15px}
+  header{height:74px;padding:0 5%}
+  .brand img{width:36px;height:36px}
+  .brand-name{font-size:15px}
   .menu-btn{display:block}
   nav{
     display:none;
     position:absolute;
-    top:76px;
-    left:0;
+    top:74px;left:0;
     width:100%;
     padding:25px 7%;
-    background:#04112c;
-    border-bottom:1px solid #1763b8;
+    background:#06132d;
     flex-direction:column;
     align-items:stretch;
-    gap:23px;
+    gap:22px;
+    border-bottom:1px solid #1762a9;
   }
-  nav.open{display:flex;animation:fadeUp .25s}
-  nav a{font-size:14px}
-  nav .home-link{text-align:center}
+  nav.open{display:flex;animation:menuIn .25s}
+  nav .selected{text-align:center}
   .hero{
     grid-template-columns:1fr;
     text-align:center;
-    padding:70px 6% 25px;
+    padding:65px 0 25px;
   }
-  h1{font-size:clamp(44px,11vw,62px);letter-spacing:-2.5px}
-  .hero-description{margin:22px auto 0;font-size:15px}
-  .hero-actions{justify-content:center}
-  .robot-scene{min-height:390px;transform:scale(.85)}
-  .floating-a{right:0}
-  .stats{gap:30px 45px}
-  .stat h2{font-size:25px}
+  h1{font-size:clamp(43px,11vw,61px);letter-spacing:-2.5px}
+  .hero-description{margin:20px auto 0}
+  .actions{justify-content:center}
+  .ai-stage{min-height:420px;transform:scale(.85)}
+  .benefits{gap:30px 45px;padding-bottom:60px}
   .feature-grid{grid-template-columns:1fr}
-  .feature-card{min-height:170px}
-  .features-section,.about-section{padding:70px 6%}
-  .about-box{padding:45px 22px}
+  .feature-card{min-height:175px}
+  .preview{grid-template-columns:1fr;gap:35px}
+  .preview-copy{text-align:center}
+  .preview-copy p{margin:auto}
+  .preview-points{text-align:left;display:inline-grid}
+  .features,.preview-section,.about{padding:65px 0}
   footer{justify-content:center;text-align:center}
   .footer-links{justify-content:center;flex-wrap:wrap}
+}
+@keyframes menuIn{
+  from{opacity:0;transform:translateY(-10px)}
+  to{opacity:1;transform:translateY(0)}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{
     animation-duration:.01ms!important;
     animation-iteration-count:1!important;
-    scroll-behavior:auto!important;
     transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
   }
 }
 </style>
@@ -659,196 +668,260 @@ footer p{font-size:12px;color:#8da7ce}
 
 <div class="background"></div>
 <canvas id="particles"></canvas>
-<div class="cursor-glow" id="cursorGlow"></div>
+<div class="mouse-glow" id="mouseGlow"></div>
 
 <header>
-  <a class="brand" href="#home">
-    <div class="logo">A</div>
-    <div class="brand-text">MCT<br><span>AETHER</span></div>
+  <a href="#home" class="brand">
+    <img src="https://aethermct.pages.dev/assets/aether-mark.svg" alt="MCT AETHER Logo">
+    <div class="brand-name">MCT <span>AETHER</span></div>
   </a>
 
-  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
 
   <nav id="navigation">
-    <a href="#home" class="home-link">Home</a>
+    <a href="#home" class="selected">Home</a>
     <a href="#features">Features</a>
+    <a href="#experience">AI Experience</a>
     <a href="#about">About</a>
     <a href="#updates">Updates</a>
-    <a href="#faq">FAQ</a>
     <a href="#contact">Contact</a>
   </nav>
 
-  <a class="company-btn" href="https://mctofficial.pages.dev/">
+  <a href="https://mctofficial.pages.dev/" class="nav-company">
     <span>●</span> MCT Corporation ↗
   </a>
 </header>
 
 <main>
 
-<section class="hero" id="home">
-  <div class="hero-content">
+<!-- HERO -->
+
+<section class="container hero" id="home">
+  <div class="hero-content reveal">
     <div class="eyebrow">
       <span class="live-dot"></span>
-      MCT AETHER · INTELLIGENT AI
+      NEXT GENERATION AI EXPERIENCE
     </div>
 
     <h1>
-      Your Intelligent<br>
-      <span class="gradient-text">AI Assistant.</span>
+      Think Beyond.<br>
+      <span class="gradient">Experience AI.</span>
     </h1>
 
     <p class="hero-description">
-      Smart. Fast. Always with you.<br>
-      Experience a new way to interact with artificial intelligence.
-      Built with innovation by MCT Corporation.
+      Meet MCT AETHER — your intelligent AI companion.
+      Discover a smarter digital experience where innovation,
+      creativity and intelligence come together.
     </p>
 
-    <div class="hero-actions">
-      <a class="btn primary" href="https://aethermct.pages.dev/">
+    <div class="actions">
+      <a href="https://aethermct.pages.dev/" class="btn btn-primary">
         ✦ Get Started <span>↗</span>
       </a>
-      <a class="btn secondary" href="#about">
-        ◈ Discover AETHER
+      <a href="#experience" class="btn btn-outline">
+        ◈ Explore AI Experience
       </a>
     </div>
   </div>
 
-  <div class="robot-scene" id="robotScene">
-    <div class="robot-orbit"></div>
-    <div class="robot-orbit two"></div>
-    <div class="floating-a">A</div>
+  <div class="ai-stage reveal">
+    <div class="halo"></div>
+    <div class="halo-inner"></div>
 
-    <div class="robot">
-      <div class="robot-head">
-        <div class="robot-face">
-          <div class="eye"></div>
-          <div class="eye"></div>
-        </div>
-      </div>
-      <div class="robot-ear left"></div>
-      <div class="robot-ear"></div>
-      <div class="robot-arm"></div>
-      <div class="robot-arm right"></div>
-      <div class="robot-body">
-        <div class="robot-symbol">A</div>
-      </div>
+    <div class="core">
+      <img src="https://aethermct.pages.dev/assets/aether-mark.svg" alt="AETHER">
+      <div class="core-label">MCT AETHER</div>
     </div>
-    <div class="robot-platform"></div>
+
+    <div class="float-card card-one">
+      ✦ <b>Intelligent AI</b><br>Built for possibilities
+    </div>
+
+    <div class="float-card card-two">
+      ◉ <b>Smart Experience</b><br>Designed around you
+    </div>
+
+    <div class="float-card card-three">
+      ⚡ <b>Innovation</b><br>Powered by MCT
+    </div>
+
+    <div class="float-card card-four">
+      ◈ <b>Explore More</b><br>Discover what's possible
+    </div>
   </div>
 </section>
 
-<section class="stats reveal">
-  <div class="stat">
-    <h2>AI</h2>
-    <p>Intelligent Experience</p>
+<!-- BENEFITS -->
+
+<section class="container benefits reveal">
+  <div class="benefit">
+    <strong>AI</strong>
+    <span>Intelligent Experience</span>
   </div>
-  <div class="stat">
-    <h2>∞</h2>
-    <p>Possibilities</p>
+  <div class="benefit">
+    <strong>∞</strong>
+    <span>Endless Possibilities</span>
   </div>
-  <div class="stat">
-    <h2>MCT</h2>
-    <p>Developed by MCT</p>
+  <div class="benefit">
+    <strong>24/7</strong>
+    <span>Digital Accessibility</span>
+  </div>
+  <div class="benefit">
+    <strong>MCT</strong>
+    <span>Created with Innovation</span>
   </div>
 </section>
 
-<section class="features-section" id="features">
+<!-- FEATURES -->
+
+<section class="container features" id="features">
   <div class="section-heading reveal">
-    <span class="section-label">WHY MCT AETHER</span>
-    <h2>Built for a smarter future.</h2>
+    <span class="label">THE AETHER ADVANTAGE</span>
+    <h2>Technology with intelligence.</h2>
     <p>
-      Discover an intelligent experience designed around
-      simplicity, productivity and modern technology.
+      A modern AI experience designed to make digital
+      interactions more intuitive and productive.
     </p>
   </div>
 
   <div class="feature-grid">
     <article class="feature-card reveal">
       <div class="feature-icon">ϟ</div>
-      <h3>Super Fast</h3>
-      <p>Enjoy a smooth and responsive AI experience with an interface designed for speed.</p>
+      <h3>Fast Experience</h3>
+      <p>Enjoy a smooth and responsive interface built for modern digital interactions.</p>
     </article>
 
     <article class="feature-card reveal">
-      <div class="feature-icon">⬡</div>
-      <h3>Privacy Focused</h3>
-      <p>Privacy-conscious features and clear information about how your data is handled.</p>
+      <div class="feature-icon">◇</div>
+      <h3>Privacy Conscious</h3>
+      <p>Privacy-conscious design with a focus on responsible digital experiences.</p>
     </article>
 
     <article class="feature-card reveal">
       <div class="feature-icon">✦</div>
-      <h3>Smart & Helpful</h3>
-      <p>Explore ideas, get assistance and make everyday digital tasks easier.</p>
+      <h3>Intelligent Assistance</h3>
+      <p>Explore ideas, discover information and get help with everyday tasks.</p>
     </article>
 
     <article class="feature-card reveal">
       <div class="feature-icon">▦</div>
-      <h3>Made by MCT</h3>
-      <p>Created by MCT Corporation with a focus on practical digital innovation.</p>
+      <h3>MCT Innovation</h3>
+      <p>A digital product created by MCT Corporation with a vision for the future.</p>
     </article>
   </div>
 </section>
 
-<section class="about-section" id="about">
+<!-- AI EXPERIENCE -->
+
+<section class="container preview-section" id="experience">
+  <div class="preview">
+    <div class="preview-copy reveal">
+      <span class="label">MEET YOUR AI COMPANION</span>
+      <h2>More than technology.<br><span class="gradient">A smarter experience.</span></h2>
+      <p>
+        Experience a new way of interacting with AI.
+        MCT AETHER brings a modern assistant experience
+        into an elegant digital environment.
+      </p>
+
+      <div class="preview-points">
+        <div><span>✦</span> Discover intelligent assistance</div>
+        <div><span>✦</span> Explore ideas and creativity</div>
+        <div><span>✦</span> Experience a modern AI interface</div>
+        <div><span>✦</span> Connect with the AETHER experience</div>
+      </div>
+
+      <div class="actions">
+        <a href="https://aethermct.pages.dev/" class="btn btn-primary">
+          Open MCT AETHER ↗
+        </a>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE PREVIEW -->
+
+    <div class="chat-window reveal">
+      <div class="chat-top">
+        <div class="chat-logo">
+          <img src="https://aethermct.pages.dev/assets/aether-mark.svg" alt="">
+        </div>
+        <div>
+          <div class="chat-title">MCT AETHER</div>
+          <div class="chat-status">● Interactive preview</div>
+        </div>
+      </div>
+
+      <div class="chat-body" id="chatBody">
+        <div class="message ai">
+          Hello! 👋 Welcome to MCT AETHER.<br>
+          I'm an interactive preview of the AETHER experience.
+          What would you like to explore?
+        </div>
+        <div class="message user">
+          Tell me about AETHER.
+        </div>
+        <div class="message ai">
+          MCT AETHER is an intelligent AI assistant experience
+          developed by MCT Corporation. ✨<br><br>
+          Ready to explore the real application?
+        </div>
+      </div>
+
+      <form class="chat-input" id="chatForm">
+        <input id="chatInput" type="text" maxlength="200"
+          placeholder="Ask about MCT AETHER..." autocomplete="off">
+        <button type="submit" aria-label="Send message">➤</button>
+      </form>
+      <div class="chat-note">
+        Website demonstration only · Not connected to the live AI engine
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="container about" id="about">
   <div class="about-box reveal">
-    <span class="section-label">INTRODUCING MCT AETHER</span>
-    <h2>Your next intelligent experience.</h2>
+    <img src="https://aethermct.pages.dev/assets/aether-mark.svg" alt="AETHER logo">
+    <div class="label">INTRODUCING MCT AETHER</div>
+    <h2>Where intelligence meets innovation.</h2>
     <p>
-      MCT AETHER brings an AI assistant experience into
-      one modern digital workspace. Discover a cleaner,
-      smarter and more convenient way to interact with AI.
-      Developed by MCT Corporation.
+      MCT AETHER is an AI assistant experience developed
+      by MCT Corporation (Micro Central Technology).
+      Built around a vision of making digital progress
+      practical, accessible and inspiring.
     </p>
-    <a class="btn primary" href="https://aethermct.pages.dev/">
-      Explore AETHER ↗
+    <a href="https://aethermct.pages.dev/" class="btn btn-primary">
+      Experience AETHER ↗
     </a>
   </div>
 </section>
 
-<section class="cta-section" id="updates">
+<!-- UPDATES -->
+
+<section class="container cta" id="updates">
   <div class="cta-box reveal">
-    <span class="section-label">THE FUTURE IS HERE</span>
-    <h2>Ready to experience AETHER?</h2>
-    <p>Start exploring your intelligent AI assistant today.</p>
-    <a class="btn primary" href="https://aethermct.pages.dev/">
+    <span class="label">YOUR NEXT DIGITAL EXPERIENCE</span>
+    <h2>Ready to discover AETHER?</h2>
+    <p>Step into a smarter world with MCT AETHER.</p>
+    <a href="https://aethermct.pages.dev/" class="btn btn-primary">
       Get Started Now ↗
     </a>
   </div>
 </section>
 
-<section class="features-section" id="faq">
-  <div class="section-heading reveal">
-    <span class="section-label">FREQUENTLY ASKED QUESTIONS</span>
-    <h2>Everything you need to know.</h2>
-  </div>
+<!-- CONTACT -->
 
-  <div class="about-box reveal" style="text-align:left">
-    <details>
-      <summary>What is MCT AETHER?</summary>
-      <p style="margin-top:15px">MCT AETHER is an AI assistant experience developed by MCT Corporation.</p>
-    </details>
-    <hr style="border-color:#ffffff18;margin:22px 0">
-    <details>
-      <summary>Who developed MCT AETHER?</summary>
-      <p style="margin-top:15px">MCT AETHER is developed by MCT Corporation (Micro Central Technology).</p>
-    </details>
-    <hr style="border-color:#ffffff18;margin:22px 0">
-    <details>
-      <summary>How can I access MCT AETHER?</summary>
-      <p style="margin-top:15px">Click the Get Started button to visit the official AETHER application.</p>
-    </details>
-  </div>
-</section>
-
-<section class="about-section" id="contact">
+<section class="container about" id="contact">
   <div class="about-box reveal">
-    <span class="section-label">MCT CORPORATION</span>
-    <h2>Innovation starts with an idea.</h2>
+    <div class="label">POWERED BY MCT CORPORATION</div>
+    <h2>Innovation has a home.</h2>
     <p>
-      Explore the digital products and technology
-      developed by MCT Corporation.
+      Discover more digital experiences and technology
+      from MCT Corporation.
     </p>
-    <a class="btn primary" href="https://mctofficial.pages.dev/">
+    <a href="https://mctofficial.pages.dev/" class="btn btn-primary">
       Visit MCT Corporation ↗
     </a>
   </div>
@@ -857,167 +930,203 @@ footer p{font-size:12px;color:#8da7ce}
 </main>
 
 <footer>
-  <div class="footer-brand">MCT <span>AETHER</span></div>
+  <div class="footer-brand">
+    <img src="https://aethermct.pages.dev/assets/aether-mark.svg" alt="">
+    <span>MCT AETHER</span>
+  </div>
+
   <p>© <span id="year"></span> MCT AETHER. All rights reserved.</p>
+
   <div class="footer-links">
     <a href="#home">Home</a>
     <a href="#features">Features</a>
-    <a href="https://mctofficial.pages.dev/">MCT Corporation ↗</a>
+    <a href="https://aethermct.pages.dev/">AETHER ↗</a>
+    <a href="https://mctofficial.pages.dev/">MCT ↗</a>
   </div>
 </footer>
 
 <script>
-/* MOBILE MENU */
+/* NAVIGATION */
 
-const menuBtn = document.getElementById("menuBtn");
-const navigation = document.getElementById("navigation");
+const menuBtn=document.getElementById("menuBtn");
+const nav=document.getElementById("navigation");
 
 menuBtn.addEventListener("click",()=>{
-  navigation.classList.toggle("open");
-  menuBtn.textContent =
-    navigation.classList.contains("open") ? "✕" : "☰";
+  nav.classList.toggle("open");
+  menuBtn.textContent=nav.classList.contains("open")?"✕":"☰";
 });
 
-navigation.querySelectorAll("a").forEach(link=>{
-  link.addEventListener("click",()=>{
-    navigation.classList.remove("open");
+nav.querySelectorAll("a").forEach(a=>{
+  a.addEventListener("click",()=>{
+    nav.classList.remove("open");
     menuBtn.textContent="☰";
   });
 });
 
 /* SCROLL REVEAL */
 
-const revealObserver = new IntersectionObserver(entries=>{
+const observer=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
     if(entry.isIntersecting){
       entry.target.classList.add("visible");
-      revealObserver.unobserve(entry.target);
+      observer.unobserve(entry.target);
     }
   });
-},{threshold:0.12});
+},{threshold:.12});
 
-document.querySelectorAll(".reveal").forEach(element=>{
-  revealObserver.observe(element);
-});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 
-/* PARTICLE BACKGROUND */
+/* PARTICLES */
 
 const canvas=document.getElementById("particles");
 const ctx=canvas.getContext("2d");
-
 let particles=[];
-let width,height;
-let animationFrame;
+let w=0,h=0;
+let frame=0;
+let running=false;
 
-function resizeCanvas(){
-  const dpr=Math.min(window.devicePixelRatio||1,2);
-  width=window.innerWidth;
-  height=window.innerHeight;
-  canvas.width=width*dpr;
-  canvas.height=height*dpr;
-  canvas.style.width=width+"px";
-  canvas.style.height=height+"px";
+function resize(){
+  const dpr=Math.min(devicePixelRatio||1,2);
+  w=innerWidth;
+  h=innerHeight;
+  canvas.width=w*dpr;
+  canvas.height=h*dpr;
   ctx.setTransform(dpr,0,0,dpr,0,0);
 
-  const count=Math.min(65,Math.floor(width/19));
+  const count=Math.min(55,Math.floor(w/22));
   particles=Array.from({length:count},()=>({
-    x:Math.random()*width,
-    y:Math.random()*height,
-    vx:(Math.random()-.5)*.35,
-    vy:(Math.random()-.5)*.35,
-    radius:Math.random()*1.6+.4
+    x:Math.random()*w,
+    y:Math.random()*h,
+    vx:(Math.random()-.5)*.28,
+    vy:(Math.random()-.5)*.28,
+    r:Math.random()*1.5+.4
   }));
 }
 
-function drawParticles(){
-  ctx.clearRect(0,0,width,height);
+function animate(){
+  ctx.clearRect(0,0,w,h);
 
-  particles.forEach(p=>{
+  particles.forEach((p,i)=>{
     p.x+=p.vx;
     p.y+=p.vy;
-
-    if(p.x<0||p.x>width)p.vx*=-1;
-    if(p.y<0||p.y>height)p.vy*=-1;
+    if(p.x<0||p.x>w)p.vx*=-1;
+    if(p.y<0||p.y>h)p.vy*=-1;
 
     ctx.beginPath();
-    ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
-    ctx.fillStyle="#39caff";
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle="#29caff";
     ctx.fill();
-  });
 
-  for(let i=0;i<particles.length;i++){
     for(let j=i+1;j<particles.length;j++){
-      const a=particles[i],b=particles[j];
-      const dx=a.x-b.x,dy=a.y-b.y;
-      const distance=Math.sqrt(dx*dx+dy*dy);
-
-      if(distance<105){
+      const q=particles[j];
+      const dx=p.x-q.x,dy=p.y-q.y;
+      const distance=Math.hypot(dx,dy);
+      if(distance<100){
         ctx.beginPath();
-        ctx.moveTo(a.x,a.y);
-        ctx.lineTo(b.x,b.y);
-        ctx.strokeStyle=`rgba(20,130,255,${.13*(1-distance/105)})`;
-        ctx.lineWidth=.7;
+        ctx.moveTo(p.x,p.y);
+        ctx.lineTo(q.x,q.y);
+        ctx.strokeStyle=`rgba(15,130,255,${.12*(1-distance/100)})`;
         ctx.stroke();
       }
     }
-  }
+  });
 
-  animationFrame=requestAnimationFrame(drawParticles);
+  frame=requestAnimationFrame(animate);
 }
 
-resizeCanvas();
-drawParticles();
+function startParticles(){
+  if(!running){
+    running=true;
+    animate();
+  }
+}
+function stopParticles(){
+  running=false;
+  cancelAnimationFrame(frame);
+}
 
-let resizeTimeout;
-window.addEventListener("resize",()=>{
-  clearTimeout(resizeTimeout);
-  resizeTimeout=setTimeout(resizeCanvas,150);
+resize();
+startParticles();
+
+window.addEventListener("resize",resize);
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden)stopParticles();
+  else startParticles();
 });
 
-/* CURSOR LIGHT */
+/* MOUSE LIGHT */
 
-const glow=document.getElementById("cursorGlow");
-
-if(window.matchMedia("(pointer:fine)").matches){
+const glow=document.getElementById("mouseGlow");
+if(matchMedia("(pointer:fine)").matches){
   window.addEventListener("pointermove",e=>{
     glow.style.left=e.clientX+"px";
     glow.style.top=e.clientY+"px";
-  });
+  },{passive:true});
 }else{
   glow.style.display="none";
 }
 
-/* ROBOT TILT */
+/* INTERACTIVE AI PREVIEW
+   This is a demonstration, not the live AI engine.
+*/
 
-const scene=document.getElementById("robotScene");
-const robot=scene.querySelector(".robot");
+const form=document.getElementById("chatForm");
+const input=document.getElementById("chatInput");
+const chatBody=document.getElementById("chatBody");
 
-if(window.matchMedia("(pointer:fine)").matches){
-  scene.addEventListener("pointermove",e=>{
-    const rect=scene.getBoundingClientRect();
-    const x=(e.clientX-rect.left)/rect.width-.5;
-    const y=(e.clientY-rect.top)/rect.height-.5;
-
-    robot.style.transform=
-      `translateY(-8px) rotateY(${x*15}deg) rotateX(${-y*12}deg)`;
-  });
-
-  scene.addEventListener("pointerleave",()=>{
-    robot.style.transform="";
-  });
+function addMessage(text,type){
+  const message=document.createElement("div");
+  message.className="message "+type;
+  message.textContent=text;
+  chatBody.appendChild(message);
+  chatBody.scrollTop=chatBody.scrollHeight;
 }
+
+function getPreviewAnswer(question){
+  const q=question.toLowerCase();
+
+  if(q.includes("who")||q.includes("develop")){
+    return "MCT AETHER is developed by MCT Corporation (Micro Central Technology).";
+  }
+  if(q.includes("what")||q.includes("aether")){
+    return "MCT AETHER is an intelligent AI assistant experience. Visit the official application to explore more!";
+  }
+  if(q.includes("website")||q.includes("link")||q.includes("open")){
+    return "You can access the official MCT AETHER application using the Get Started button on this website.";
+  }
+  if(q.includes("mct")){
+    return "MCT Corporation stands for Micro Central Technology. Discover more at mctofficial.pages.dev.";
+  }
+  if(q.includes("hello")||q.includes("hi")){
+    return "Hello! 👋 Welcome to MCT AETHER. What would you like to discover?";
+  }
+
+  return "Thanks for your question! This is a website preview, not the live AI engine. Click Get Started to experience the real MCT AETHER application.";
+}
+
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  const question=input.value.trim();
+  if(!question)return;
+
+  addMessage(question,"user");
+  input.value="";
+
+  const typing=document.createElement("div");
+  typing.className="message ai";
+  typing.textContent="AETHER is thinking... ✦";
+  chatBody.appendChild(typing);
+  chatBody.scrollTop=chatBody.scrollHeight;
+
+  setTimeout(()=>{
+    typing.remove();
+    addMessage(getPreviewAnswer(question),"ai");
+  },700);
+});
 
 /* YEAR */
 
-document.getElementById("year").textContent=
-  new Date().getFullYear();
-
-/* REDUCED MOTION */
-
-if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-  cancelAnimationFrame(animationFrame);
-  ctx.clearRect(0,0,width,height);
-}
+document.getElementById("year").textContent=new Date().getFullYear();
 </script>
 
 </body>
